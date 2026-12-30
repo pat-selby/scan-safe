@@ -1,3 +1,25 @@
+// Keep the desktop links visible and use a native disclosure on small screens.
+(function () {
+  const menu = document.querySelector(".section-menu");
+  const summary = menu.querySelector("summary");
+  const small = matchMedia("(max-width: 860px)");
+  const sync = () => { menu.open = !small.matches; };
+  sync();
+  small.addEventListener("change", sync);
+  document.addEventListener("click", (event) => {
+    if (small.matches && menu.open && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+  });
+  menu.addEventListener("keydown", (event) => {
+    if (small.matches && menu.open && event.key === "Escape") {
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  menu.addEventListener("focusout", (event) => {
+    if (small.matches && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+})();
+
 const video=document.getElementById("film");
 document.getElementById("watch").addEventListener("click",()=>video.play().catch(()=>{}));
 document.getElementById("chapters").hidden=false;
