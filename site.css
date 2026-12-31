@@ -98,6 +98,8 @@ figcaption { margin-top: 9px; }
 .num p { color: var(--muted); font-size: 16px; }
 footer { padding-block: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .credits { justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.creator-credit { display: flex; align-items: center; gap: 10px; }
+.creator-credit img { flex: none; border-radius: 50%; }
 @media (max-width: 860px) {
   .hero .wrap,.examples,.numbers { grid-template-columns: 1fr; }
   .section-menu summary {
@@ -128,5 +130,11 @@ footer { padding-block: 40px; border-top: 1px solid var(--line); color: var(--mu
   .section-menu summary { padding-inline: 5px; }
   .brand { min-height: 44px; gap: 6px; }
   .capture img { height: auto; }
+}
+@media (max-width: 360px) {
+  .topbar .wrap { flex-wrap: wrap; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .brand { font-size: 18px; gap: 4px; }
+  .brand svg { width: 22px; height: 22px; }
+  .navlinks { margin-inline-start: auto; }
 }
 
